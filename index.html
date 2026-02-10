@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💘 ¿Quieres ser mi Valentine? 💘</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ffd6e8, #d6f0ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .active {
+        display: flex;
+    }
+
+    h1 {
+        font-size: 3.5em;
+        color: #ff6fa5;
+    }
+
+    p {
+        font-size: 1.3em;
+        color: #555;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    .yes {
+        background-color: #a0e7a0;
+    }
+
+    .no {
+        background-color: #ffb3c6;
+        position: absolute;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .card {
+        background: #fff0f6;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+        max-width: 500px;
+        position: relative;
+    }
+
+    .hearts {
+        font-size: 2em;
+        animation: float 2s infinite alternate;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    @keyframes float {
+        from {transform: translateY(0px);}
+        to {transform: translateY(-10px);}
+    }
+
+    img {
+        width: 200px;
+        margin: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Pantalla 1 -->
+<div class="screen active" id="screen1">
+    <h1>💘 Valentine 💘</h1>
+    <p>Presiona cualquier tecla para comenzar</p>
+</div>
+
+<!-- Pantalla 2 -->
+<div class="screen" id="screen2">
+    <div class="card">
+        <h1>¿Quieres ser mi Valentine?</h1>
+        <button class="yes" onclick="accept()">Sí 💖</button>
+        <button class="no" id="noButton">No 💔</button>
+    </div>
+</div>
+
+<!-- Pantalla 3 - Aceptó -->
+<div class="screen" id="screen3">
+    <div class="card">
+        <div class="hearts">💖 💕 💘 💗 💞</div>
+        <h1>¡Gracias por aceptar!</h1>
+        <p>
+            Eres el amor de mi vida y la pasaremos increíble en CDMX.  
+            Gracias por hacerme el hombre más feliz del mundo.
+        </p>
+        <div class="hearts">💖 💕 💘 💗 💞</div>
+    </div>
+</div>
+
+<!-- Pantalla 4 - Rechazó -->
+<div class="screen" id="screen4">
+    <div class="card">
+        <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Gatito triste">
+        <h1>😿</h1>
+        <p>
+            Estaremos juntos en CDMX...  
+            te recomiendo poner que sí, tiamu 💕
+        </p>
+        <button onclick="retry()">Volver a intentarlo 💘</button>
+    </div>
+</div>
+
+<script>
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+    const screen3 = document.getElementById("screen3");
+    const screen4 = document.getElementById("screen4");
+    const noButton = document.getElementById("noButton");
+
+    let moveCount = 0;
+    const maxMoves = 6;
+
+    document.addEventListener("keydown", () => {
+        screen1.classList.remove("active");
+        screen2.classList.add("active");
+    });
+
+    function accept() {
+        screen2.classList.remove("active");
+        screen3.classList.add("active");
+    }
+
+    noButton.addEventListener("mouseover", () => {
+        if (moveCount < maxMoves) {
+            const x = Math.random() * 300 - 150;
+            const y = Math.random() * 200 - 100;
+            noButton.style.transform = `translate(${x}px, ${y}px)`;
+            moveCount++;
+        } else {
+            noButton.style.position = "relative";
+            noButton.style.transform = "none";
+        }
+    });
+
+    noButton.addEventListener("click", () => {
+        if (moveCount >= maxMoves) {
+            screen2.classList.remove("active");
+            screen4.classList.add("active");
+        }
+    });
+
+    function retry() {
+        screen4.classList.remove("active");
+        screen2.classList.add("active");
+        moveCount = 0;
+        noButton.style.position = "absolute";
+    }
+</script>
+
+</body>
+</html>
